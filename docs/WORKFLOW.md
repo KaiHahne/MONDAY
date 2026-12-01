@@ -1,5 +1,7 @@
 # Gesamtsequenz: Research → Import → Lake → Lückensuche → Match → Klärung → Antrag
 
+Human-in-the-Loop (welche Schnittstellen der Mensch entlang des Prozesses bedient): [HITL.md](HITL.md).
+
 ## Sequenzdiagramm
 
 ```mermaid

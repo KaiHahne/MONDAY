@@ -3,7 +3,7 @@
 Multi-Agent-Tool, das die **Data Lakes eines Unternehmens** durchsucht, das passende
 **Förderprogramm** per Regel-Engine findet und daraus **Förderanträge** (Markdown-Entwürfe) erstellt.
 
-**Gesamtsequenz inkl. Research & Input/Output pro Schritt:** [docs/WORKFLOW.md](docs/WORKFLOW.md) (Sequenzdiagramm + Schritt-Tabelle). Entwickler-Doku: [docs/ENTWICKLER.md](docs/ENTWICKLER.md).
+**Gesamtsequenz inkl. Research & Input/Output pro Schritt:** [docs/WORKFLOW.md](docs/WORKFLOW.md) (Sequenzdiagramm + Schritt-Tabelle). **Human-in-the-Loop entlang des Prozesses (welche Schnittstellen der Mensch bedient):** [docs/HITL.md](docs/HITL.md). Entwickler-Doku: [docs/ENTWICKLER.md](docs/ENTWICKLER.md).
 
 ## Architektur
 
