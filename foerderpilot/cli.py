@@ -138,6 +138,23 @@ def _cmd_research(args: argparse.Namespace) -> int:
     return 0 if not report.errors else 1
 
 
+def _cmd_doctor(args: argparse.Namespace) -> int:
+    from foerderpilot.config import load_config
+    from foerderpilot.doctor import run_doctor
+
+    config = load_config(args.config)
+    report = run_doctor(config)
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0
+    s = report["summary"]
+    print(f"foerderpilot doctor – Schnittstellen-Readiness: {s['ok']} ok, {s['missing']} fehlen, {s['error']} fehlerhaft (von {s['total']})\n")
+    for r in report["checks"]:
+        icon = {"ok": "[ok] ", "missing": "[MISS]", "empty": "[LEER]", "error": "[ERR] "}[r["status"]]
+        print(f"{icon} {r['interface']}\n      {r['detail']}\n      -> {r['action']}  (Owner: {r['owner']})")
+    return 0
+
+
 def _cmd_sap_guide(args: argparse.Namespace) -> int:
     from foerderpilot.config import load_config
     from foerderpilot.sap import intake_dir_from_config, load_runbook, run_interactive, run_once
@@ -237,6 +254,13 @@ def main(argv: list[str] | None = None) -> int:
                        help="Rezept als Automation rendern: actions (tool-neutral), pad (Power Automate Desktop JSON), vba (SAP GUI Scripting Makro)")
     sap_p.add_argument("--out", default=None, help="Ausgabedatei fuer --emit (Default: stdout)")
     sap_p.set_defaults(func=_cmd_sap_guide)
+    doc_p = sub.add_parser(
+        "doctor",
+        help="Readiness-Check: welche Schnittstellen (LLM, DB, S3, REST, Programme, PDF) sind bereit bzw. müssen erst etabliert werden",
+    )
+    doc_p.add_argument("--config", default="config.yaml", help="Pfad zur YAML-Config (Default: config.yaml)")
+    doc_p.add_argument("--json", action="store_true", help="Report als JSON ausgeben")
+    doc_p.set_defaults(func=_cmd_doctor)
     args = parser.parse_args(argv)
     return args.func(args)
 
